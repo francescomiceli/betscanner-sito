@@ -1,243 +1,417 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BetScanner · La tua schedina, in diretta</title>
-<meta name="description" content="Fotografa la schedina: BetScanner riconosce partite ed esiti, li segue minuto per minuto e ti avvisa quando qualcosa cambia.">
+<title>BetScanner: la tua schedina, in diretta</title>
+<meta name="description" content="Basta una foto o un vocale. Segui le tue schedine con risultati, esiti e vincita in un solo posto.">
+<meta property="og:title" content="BetScanner: la tua schedina, in diretta">
+<meta property="og:description" content="Basta una foto o un vocale. Risultati, esiti e vincita in un solo posto.">
+<meta property="og:url" content="https://francescomiceli.github.io/betscanner-sito/">
 <meta name="theme-color" content="#0b0b0d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6L94 50 50 94 6 50z' fill='%2300ff88'/%3E%3Cpath d='M50 26L74 50 50 74 26 50z' fill='%230b0b0d'/%3E%3Crect x='2' y='47' width='96' height='6' fill='%230b0b0d'/%3E%3Cpath d='M50 38L62 50 50 62 38 50z' fill='%2300ff88'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6L94 50 50 94 6 50z' fill='%2300ff88'/%3E%3Cpath d='M50 26L74 50 50 74 26 50z' fill='%230b0b0d'/%3E%3Cpath d='M50 38L62 50 50 62 38 50z' fill='%2300ff88'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0b0b0d;--surface:#141417;--line:#1f1f24;--border:#26262b;--text:#f4f4f5;--muted:#a1a1aa;--dim:#71717a;--win:#00ff88;--live:#ffcc00;--info:#00c8ff;--pad:clamp(20px,5vw,64px)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1280px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.03em}
-
-header{position:sticky;top:0;z-index:10;background:rgba(11,11,13,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em}
-.links{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--muted)}
-.links a:hover{color:var(--text)}
-.btn{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-weight:600;font-size:16px;padding:14px 24px;transition:transform .15s ease,background .15s ease}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--win);color:var(--bg)}
-.btn-primary:hover{background:#33ffa0}
-.btn-ghost{border:1px solid #33333a;color:var(--text);font-weight:500}
-.btn-ghost:hover{border-color:#55555e}
-.btn-sm{padding:9px 16px;font-size:14px;border-radius:10px}
-
-.hero{padding-top:72px;padding-bottom:80px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--win);background:#00ff8814;border:1px solid #00ff8833;padding:6px 12px;border-radius:999px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--win);animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-h1{margin:22px 0 0;font-size:clamp(44px,7vw,72px);line-height:1.02;font-weight:700}
-h1 span{color:var(--win)}
-.lead{margin:22px 0 0;font-size:clamp(17px,2vw,19px);line-height:1.55;color:var(--muted);max-width:540px}
-.ctas{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
-.note{margin:16px 0 0;font-size:13px;color:var(--dim)}
-
-.phone{width:min(320px,100%);margin:0 auto;background:var(--bg);border:8px solid var(--line);border-radius:40px;padding:18px 14px;box-shadow:0 30px 80px #00ff8814}
-.ph-top{display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 12px}
-.ph-top small{display:block;font-size:11px;color:var(--dim)}
-.amount{font-size:26px;font-weight:700;color:var(--win)}
-.badge-live{font-size:11px;color:var(--live);border:1px solid #ffcc0055;padding:3px 8px;border-radius:999px}
-.segs{display:flex;gap:3px;margin:0 4px 14px}
-.segs i{flex:1;height:5px;border-radius:3px;background:#2a2a30}
-.card{background:var(--surface);border:1px solid #ffffff14;border-radius:14px;padding:11px 12px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card b{display:block;font-size:13px;font-weight:500}
-.card .meta{margin-top:5px;font-size:11px;color:var(--dim)}
-.tag{color:var(--win);background:#00ff8822;padding:2px 7px;border-radius:5px;margin-right:4px}
-.score{text-align:right;font-size:19px;font-weight:700}
-.score small{display:block;font-size:11px;font-weight:400;font-family:Inter,sans-serif}
-.toast{margin-top:12px;background:#1c1c21;border-radius:12px;padding:10px 12px;font-size:12px;display:flex;gap:8px;align-items:center}
-
-.signup{margin-top:30px;max-width:520px}
-.signup-row{display:flex;gap:10px}
-.signup input[type=email]{flex:1;min-width:0;background:var(--surface);border:1px solid #33333a;border-radius:12px;color:var(--text);font:inherit;font-size:16px;padding:14px 16px;outline:none}
-.signup input[type=email]:focus{border-color:var(--win)}
-.consent{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted);cursor:pointer}
-.consent input{margin-top:3px;accent-color:var(--win);width:16px;height:16px;flex:none}
-.msg{margin:10px 0 0;font-size:14px;min-height:20px}
-.msg.ok{color:var(--win)}.msg.err{color:#ff6b6b}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-section.block{padding:72px 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:13px;color:var(--win);letter-spacing:.08em;font-weight:600;text-transform:uppercase}
-h2{margin:10px 0 36px;font-size:clamp(30px,4vw,40px);font-weight:700}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.step{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px}
-.step .n{color:var(--win);font-size:15px}
-.step h3{margin:14px 0 0;font-size:21px;font-weight:600}
-.step p,.feat p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
-.feat{border:1px solid var(--border);border-radius:20px;padding:26px;display:flex;gap:18px}
-.ic{width:44px;height:44px;flex:none;border-radius:12px;background:#00ff8818;color:var(--win);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.feat h3{margin:0;font-size:18px;font-weight:600}
-.feat p{margin-top:6px}
-
-.community{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:clamp(28px,5vw,48px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.soon{font-size:12px;color:var(--info);border:1px solid #00c8ff55;padding:4px 10px;border-radius:999px}
-.community h2{margin:16px 0 0}
-.community p{margin:12px 0 0;font-size:17px;line-height:1.55;color:var(--muted)}
-.rows{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;justify-content:space-between;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
-.row em{font-style:normal;color:var(--win)}
-
-footer{padding:40px 0 48px;border-top:1px solid var(--line)}
-.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.age{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-.age span{font-weight:700;font-size:13px;border:2px solid var(--muted);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
-.disc{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--dim);max-width:640px}
-.foot-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
-
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:48px;padding-bottom:56px}
-  .grid3{grid-template-columns:1fr}
-  .grid2{grid-template-columns:1fr}
-  .community{grid-template-columns:1fr}
-  .links a:not(.btn){display:none}
-}
-@media (max-width:480px){
-  .signup-row{flex-direction:column}
-  .signup .btn{width:100%}
-  .feat{padding:20px;gap:14px}
-  .step{padding:22px}
-}
-@media (prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+@font-face{font-family:Inter;src:url(font/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(font/space-grotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(font/jetbrains-mono.woff2) format('woff2');font-weight:100 800;font-display:swap}
+:root{--bg:#0b0b0d;--sf:#141417;--ln:#26262b;--ink:#f4f4f5;--mut:#a1a1aa;--win:#00ff88;--live:#ffcc00;--info:#00c8ff;--bad:#ff6b6b;--g:max(20px,calc(50vw - 600px));--ph:340px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,68px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:24px;line-height:1.15}
+p{margin:0}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+.num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.btn{border:0;border-radius:12px;min-height:48px;padding:12px 22px;font-weight:600;background:var(--win);color:var(--bg);display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:#5cffb3}
+.band{position:relative;padding:clamp(64px,9vw,120px) calc(var(--g) + var(--ph) + 72px) clamp(64px,9vw,120px) var(--g)}
+main{position:relative}
+@media(max-width:820px){.band{padding-inline:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
+<style>
+header{position:sticky;top:0;z-index:20;background:#0b0b0df2;border-bottom:1px solid var(--ln);height:68px;padding:0 var(--g);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px 'Space Grotesk',sans-serif}
+nav{display:flex;gap:26px;align-items:center;color:var(--mut);font-size:15px}nav a:hover{color:var(--ink)}nav .btn{min-height:44px;padding:8px 16px;color:var(--bg)!important}
+@media(max-width:820px){nav a:not(.btn){display:none}}
+</style>
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#">
-      <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L94 50 50 94 6 50z" fill="#00ff88"/><path d="M50 26L74 50 50 74 26 50z" fill="#0b0b0d"/><rect x="2" y="47" width="96" height="6" fill="#0b0b0d"/><path d="M50 38L62 50 50 62 38 50z" fill="#00ff88"/></svg>
-      BetScanner
-    </a>
-    <nav class="links">
-      <a href="#come">Come funziona</a>
-      <a href="#funzioni">Funzioni</a>
-      <a href="#community">Community</a>
-      <a class="btn btn-ghost btn-sm" href="#avvisami">Avvisami</a>
-    </nav>
-  </div>
+  <a class="brand" href="#inizio"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L94 50 50 94 6 50z" fill="#00ff88"/><path d="M50 26L74 50 50 74 26 50z" fill="#0b0b0d"/><rect x="2" y="47" width="96" height="6" fill="#0b0b0d"/><path d="M50 38L62 50 50 62 38 50z" fill="#00ff88"/></svg>BetScanner</a>
+  <nav><a href="#come">Come funziona</a><a href="#voce">A voce</a><a href="#funzioni">Funzioni</a><a href="#community">Community</a><a class="btn" href="#avvisami">Avvisami</a></nav>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <div class="pill"><span class="dot"></span>In arrivo · stiamo aprendo i primi accessi</div>
-      <h1 class="display">La tua schedina,<br><span>in diretta.</span></h1>
-      <p class="lead">Fotografa la schedina e BetScanner riconosce partite ed esiti, li segue minuto per minuto e ti avvisa quando qualcosa cambia. Senza aprire dieci app.</p>
-      <form class="signup" id="avvisami" novalidate>
-        <label for="email" class="sr">La tua email</label>
-        <div class="signup-row">
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="La tua email" required aria-describedby="msg">
-          <button class="btn btn-primary" type="submit">Avvisami</button>
-        </div>
-        <label class="consent"><input type="checkbox" id="consenso" required> Voglio ricevere un'email quando BetScanner apre. Ho almeno 18 anni. Puoi cancellarti quando vuoi.</label>
-        <p class="msg" id="msg" aria-live="polite"></p>
-      </form>
-      <p class="note">Nessuno spam: una sola email quando l'app è pronta. Funzionerà dal browser del telefono, anche come app sulla schermata Home.</p>
-    </div>
-
-    <div class="phone" aria-label="Esempio di schedina seguita in diretta nell'app" role="img">
-      <div class="ph-top">
-        <div><small>Vincita attuale</small><div class="amount mono">41,53 €</div></div>
-        <span class="badge-live">In corso</span>
-      </div>
-      <div class="segs"><i style="background:#00ff88"></i><i style="background:#00ff88"></i><i style="background:#ffcc00"></i><i></i></div>
-      <div class="card" style="border-color:#ffcc0055"><div><b>Inter - Napoli</b><div class="meta"><span class="tag">1</span><span style="color:#ffcc00">Oggi · 20:45</span></div></div><div class="score mono">1–0<small style="color:#ffcc00">67'</small></div></div>
-      <div class="card" style="border-color:#00ff8855"><div><b>Arsenal - Chelsea</b><div class="meta"><span class="tag">Goal</span>Oggi · 17:30</div></div><div class="score mono" style="color:#00ff88">2–1<small>Vinta</small></div></div>
-      <div class="card"><div><b>Milan - Roma</b><div class="meta"><span class="tag">Over 2.5</span>Dom 27 dic · 18:00</div></div><div class="score mono" style="color:#71717a;font-weight:500">–<small>domani</small></div></div>
-      <div class="toast"><span style="color:#00ff88">●</span>Gol! Inter - Napoli 1–0 · 67'</div>
-    </div>
+<style>
+#inizio{min-height:calc(100vh - 68px);display:grid;align-content:center;overflow:hidden;padding-block:56px 150px}
+#inizio>svg{position:absolute;inset:0;width:100%;height:100%}
+#inizio>div{position:relative}
+#inizio p.lead{margin:22px 0 28px;font-size:clamp(17px,1.6vw,20px);color:#c9c9cf;max-width:34em}
+form{max-width:520px}form>div{display:flex;gap:10px}
+input[type=email]{flex:1;min-height:50px;background:#0b0b0dcc;border:1px solid #4a4a52;border-radius:12px;color:var(--ink);font:inherit;padding:10px 16px}
+form label{display:flex;gap:10px;margin-top:14px;font-size:14px;color:#c9c9cf}
+form input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--win)}
+form [hidden]{display:none!important}#msg{min-height:24px;margin-top:10px;font-size:15px}
+@media(max-width:820px){#inizio{min-height:0;padding-block:48px 56px}#inizio ellipse,#inizio g[fill=none]{display:none}}
+@media(max-width:480px){form>div{flex-direction:column}}
+</style>
+<section class="band" id="inizio">
+  <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00ff88" stop-opacity=".34"/><stop offset="1" stop-color="#00ff88" stop-opacity="0"/></linearGradient>
+      <linearGradient id="er" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#06331f"/><stop offset="1" stop-color="#00a85a"/></linearGradient>
+      <linearGradient id="sf" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0b0b0d" stop-opacity=".82"/><stop offset=".62" stop-color="#0b0b0d" stop-opacity=".25"/><stop offset="1" stop-color="#0b0b0d" stop-opacity="0"/></linearGradient>
+      <clipPath id="cp"><path d="M0 520H1200V760H0z"/></clipPath>
+    </defs>
+    <path d="M0 400Q600 330 1200 400V520H0z" fill="#101613"/><path d="M0 436Q600 376 1200 436V520H0z" fill="#15201a"/><path d="M0 474Q600 428 1200 474V520H0z" fill="#1a2b22"/>
+    <g fill="#00ff88" id="folla"></g>
+    <path d="M150 90L-60 560H470z" fill="url(#fa)"/><path d="M1050 90L730 560H1290z" fill="url(#fa)"/>
+    <g clip-path="url(#cp)"><path d="M0 520H1200V760H0z" fill="url(#er)"/>
+      <g fill="#00ff88" opacity=".13"><path d="M600 520h-70L160 760h220z"/><path d="M460 520h-70L-280 760h220z"/><path d="M670 520h70L1260 760h-220z"/><path d="M600 520h0L600 760h220z"/><path d="M810 520h70L1700 760h-220z"/></g>
+      <g fill="none" stroke="#d9ffec" stroke-width="4" opacity=".75"><path d="M-40 640H1240"/><ellipse cx="800" cy="640" rx="230" ry="58"/><path d="M0 523H1200"/></g><ellipse cx="800" cy="640" rx="9" ry="4" fill="#d9ffec"/>
+    </g>
+    <g fill="#26262b"><path d="M144 90h12v330h-12zM1044 90h12v330h-12z"/><path d="M96 48h108v52H96zM996 48h108v52H996z"/></g>
+    <g fill="#eafff4"><circle cx="118" cy="64" r="8"/><circle cx="150" cy="64" r="8"/><circle cx="182" cy="64" r="8"/><circle cx="118" cy="86" r="8"/><circle cx="150" cy="86" r="8"/><circle cx="182" cy="86" r="8"/><circle cx="1018" cy="64" r="8"/><circle cx="1050" cy="64" r="8"/><circle cx="1082" cy="64" r="8"/><circle cx="1018" cy="86" r="8"/><circle cx="1050" cy="86" r="8"/><circle cx="1082" cy="86" r="8"/></g>
+    <path d="M0 0H1200V760H0z" fill="url(#sf)"/>
+  </svg>
+  <div>
+    <h1>La tua schedina, in diretta.</h1>
+    <p class="lead">Basta una foto o un vocale. Risultati, esiti e vincita li trovi tutti in un solo posto.</p>
+    <form id="avvisami" novalidate>
+      <div><input id="email" type="email" autocomplete="email" placeholder="La tua email" aria-label="La tua email"><button class="btn">Avvisami</button></div>
+      <label><input type="checkbox" id="consenso"><span>Voglio ricevere un'email quando BetScanner apre. Ho almeno 18 anni. <a href="#privacy" style="text-decoration:underline">Privacy</a></span></label>
+      <p id="msg" aria-live="polite"></p>
+    </form>
   </div>
+</section>
 
-  <section class="block" id="come">
-    <div class="wrap">
-      <div class="eyebrow">Come funziona</div>
-      <h2 class="display">Tre passi, zero fatica.</h2>
-      <div class="grid3">
-        <div class="step"><div class="n mono">01</div><h3>Fotografa la schedina</h3><p>Una foto o uno screenshot, anche in due parti. L'intelligenza artificiale legge partite, esiti, quote e importi. Anche i sistemi.</p></div>
-        <div class="step"><div class="n mono">02</div><h3>Seguila in diretta</h3><p>Ogni partita viene agganciata ai risultati ufficiali: punteggio, minuto, intervallo e recupero, senza toccare niente.</p></div>
-        <div class="step"><div class="n mono">03</div><h3>Sappi subito com'è andata</h3><p>Notifiche a ogni gol, esito vinto o perso appena è sicuro, e la vincita reale calcolata alla fine.</p></div>
-      </div>
+<style>
+.dock{position:absolute;z-index:10;top:0;bottom:0;right:var(--g);width:var(--ph);padding:34px 0;pointer-events:none}
+.phone{pointer-events:auto;position:sticky;top:92px;height:min(690px,calc(100vh - 116px));background:var(--bg);border:9px solid #2b2b31;border-radius:46px;box-shadow:0 0 0 2px #4a4a52,0 14px 30px #0006;display:flex;flex-direction:column;overflow:hidden}
+.phone>.top{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 18px 6px;font-size:13px;color:var(--mut)}
+.top i{width:84px;height:22px;border-radius:12px;background:#26262b}
+#chiudi{display:none}
+.scr{flex:1;overflow-y:auto;padding:8px 12px 12px;scrollbar-width:none}.scr[hidden]{display:none}
+.tot{display:flex;justify-content:space-between;align-items:start;padding:4px 4px 10px}.tot small{display:block;font-size:13px;color:var(--mut)}.tot b{font-size:31px;line-height:1.15;color:var(--win)}
+.st{font-size:13px;font-weight:600;color:var(--live);background:#2a2510;border-radius:9px;padding:5px 10px}.st.v{color:var(--win);background:#12301f}.st.p{color:var(--bad);background:#2a1416}
+.seg{display:flex;gap:4px;margin:0 4px 12px}.seg i{flex:1;height:6px;border-radius:3px;background:#2e2e35}
+.m{background:var(--sf);border:1px solid var(--ln);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.m>button{width:100%;background:none;border:0;padding:11px 13px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;align-items:center}
+.m b{font-size:15px;font-weight:600}.m .sc{font-size:22px;font-weight:700;text-align:right}.m .pk{font-size:13px;color:var(--win)}.m .mi{font-size:13px;text-align:right;color:var(--live)}
+.m.v{border-color:#00ff8877}.m.v .sc,.m.v .mi{color:var(--win)}.m.p{border-color:#ff6b6b77}.m.p .sc,.m.p .mi,.m.p .pk{color:var(--bad)}
+.m .x{padding:0 13px 13px;font-size:13px;color:var(--mut)}.m .x[hidden]{display:none}
+.bar{height:8px;border-radius:4px;background:#2e2e35;margin:5px 0 11px;overflow:hidden}.bar i{display:block;height:100%;background:var(--win);transition:width .4s}
+.gol{display:flex;gap:8px}.gol button{flex:1;min-height:44px;border-radius:11px;border:1px solid #4a4a52;background:none;color:var(--ink);font-weight:600}
+.ap.on{animation:ap 1.2s ease-in-out infinite}@keyframes ap{50%{opacity:.1}}
+.ctl{display:flex;gap:8px;margin-top:10px}.ctl button{flex:1;min-height:44px;border-radius:12px;border:0;background:#26262b;font-size:14px;font-weight:600}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;border-top:1px solid var(--ln);padding:4px 8px 8px}
+.tabs .piu{justify-self:center;width:58px;height:58px;margin-top:-18px;border-radius:19px;background:var(--win);color:var(--bg);display:grid;place-items:center;border:4px solid var(--bg)}
+.tabs button:not(.piu){border:0;background:none;min-height:46px;color:var(--mut);font-size:14px;font-weight:600;border-radius:12px}.tabs [aria-pressed=true]:not(.piu){color:var(--win)}
+#toast{position:absolute;left:10px;right:10px;top:42px;background:#2b2b31;border:1px solid #4a4a52;border-radius:16px;padding:11px 14px;font-size:14px;transform:translateY(-140px);transition:transform .35s;z-index:3}#toast.on{transform:none}#toast b{display:block}
+.foglio{position:relative;margin:6px 14px 12px;background:#f4f4f5;color:#141417;padding:16px 16px 20px;font-size:14px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 97%,95% 100%,90% 97%,85% 100%,80% 97%,75% 100%,70% 97%,65% 100%,60% 97%,55% 100%,50% 97%,45% 100%,40% 97%,35% 100%,30% 97%,25% 100%,20% 97%,15% 100%,10% 97%,5% 100%,0 97%)}
+.foglio div{display:flex;justify-content:space-between;gap:8px;padding:8px 6px;border-bottom:1px dashed #a1a1aa}.foglio .ok{background:#00ff8866}
+.foglio.vai::after{content:"";position:absolute;left:0;right:0;height:5px;background:#00c96b;box-shadow:0 0 0 14px #00ff8833;animation:sc 1.9s ease-in-out both}@keyframes sc{from{top:0}to{top:100%}}
+#esito{font-size:14px;text-align:center;color:var(--mut);min-height:44px;padding:0 10px}
+#scan .btn,#detta .btn{width:100%}
+.scr h4{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:6px 4px 14px}
+.sce{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:18px;padding:18px 16px;margin-bottom:10px;font-size:14px;color:var(--mut)}.sce:hover{border-color:var(--win)}
+.sce b{display:block;font-size:18px;color:var(--ink)}.sce svg{flex:none;color:var(--win)}
+.mic{width:104px;height:104px;border-radius:50%;background:var(--win);color:var(--bg);display:grid;place-items:center;margin:14px auto 18px}
+.onde{display:flex;justify-content:center;align-items:center;gap:5px;height:34px}.onde i{width:5px;height:30px;border-radius:3px;background:var(--win);transform:scaleY(.2)}
+.ascolta .onde i{animation:on .7s ease-in-out infinite alternate}.onde i:nth-child(2n){animation-delay:-.35s!important}.onde i:nth-child(3n){animation-delay:-.5s!important}@keyframes on{to{transform:scaleY(1)}}
+#frase{min-height:120px;margin:14px 6px;font-size:17px;line-height:1.4;text-align:center}
+.rg{display:flex;gap:11px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:7px;font-size:13px;color:var(--mut)}
+.rg b{display:block;font-size:15px;color:var(--ink)}.rg em{font-style:normal;color:var(--win);font-weight:600}
+.rg>i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--win);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700}
+.eur{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 12px}.eur[hidden]{display:none}.eur div{border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:8px 12px;font-size:12px;color:var(--mut)}.eur b{display:block;font-size:17px;color:var(--ink)}
+.foglio .no>*{filter:blur(4px);opacity:.55}
+.av{padding:11px 4px;border-bottom:1px solid var(--ln);font-size:14px;color:var(--mut)}.av b{display:block;color:var(--ink)}
+.nota{font-size:13px;text-align:center;color:var(--mut);margin-top:10px}
+#mini{display:none}
+@media(max-width:1000px){:root{--ph:300px}.band{padding-right:calc(var(--g) + var(--ph) + 36px)}}
+@media(max-width:820px){
+ .band{padding-right:20px}
+ .dock{position:static;width:auto;padding:44px 20px;background:#101613;min-height:738px}
+ .phone{position:relative;top:0;height:650px;width:min(340px,100%);margin:auto}
+ body.apri::before{content:"";position:fixed;inset:0;background:#000c;z-index:29}
+ body.apri .dock{z-index:30;position:relative}
+ body.apri .phone{position:fixed;inset:12px 0;height:auto;max-height:720px;margin:auto}
+ body.apri #chiudi{display:block;border:0;border-radius:10px;background:#26262b;min-height:36px;padding:4px 14px;color:var(--ink)}body.apri .top i{display:none}
+ #mini.on{display:flex}body.apri #mini{display:none}
+ #mini{position:fixed;z-index:25;left:12px;right:12px;bottom:12px;min-height:60px;border:1px solid var(--win);background:#141417;border-radius:18px;padding:9px 10px 9px 16px;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:14px;box-shadow:0 12px 30px #000b}
+ #mini b{display:block;font-size:15px}#mini>span:last-child{background:var(--win);color:var(--bg);font-weight:600;border-radius:11px;padding:9px 14px;flex:none}
+ footer{padding-bottom:110px!important}
+}
+</style>
+<aside class="dock" aria-label="Demo dell'app">
+  <div class="phone" id="phone">
+    <div class="top"><span class="num" id="ora">21:00</span><i></i><span>Demo</span><button id="chiudi">Chiudi</button></div>
+    <div id="toast" role="status"></div>
+    <div class="scr" id="live">
+      <div class="tot"><div><small id="totl">Possibile vincita</small><b class="num" id="tot">31,45 €</b></div><span class="st" id="st">In corso</span></div>
+      <div class="seg" id="seg"><i></i><i></i><i></i></div>
+      <div id="lista"></div>
+      <div class="ctl"><button id="play">Pausa</button><button id="da0">Ricomincia</button></div>
+      <p class="nota">Tocca una partita e falla segnare. Dati di esempio.</p>
     </div>
-  </section>
+    <div class="scr" id="nuova" hidden>
+      <h4>Nuova schedina</h4>
+      <button class="sce" id="viafoto"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 012-2h2.5L9 3.5h6L16.5 6H19a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg><span><b>Fotografala</b>Una foto o uno screenshot</span></button>
+      <button class="sce" id="viavoce"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3.5M9 21.5h6"/></svg><span><b>Dilla a voce</b>Tutte le partite in una volta</span></button>
+      <p class="nota">Nell'app puoi anche sceglierle dal calendario.</p>
+    </div>
+    <div class="scr" id="detta" hidden>
+      <div id="ascolto"><h4 id="dt"></h4><div class="mic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3.5M9 21.5h6"/></svg></div><div class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="frase"></p><p class="nota">Frase di esempio: il tuo microfono resta spento.</p></div>
+      <div id="riep" hidden><h4>Controlla e conferma</h4><div id="righe"></div><button class="btn" id="crea">Crea la schedina</button></div>
+    </div>
+    <div class="scr" id="scan" hidden>
+      <div class="foglio" id="foglio"></div>
+      <p id="esito">Inquadra la schedina. Qui la foto è già pronta.</p>
+      <button class="btn" id="scatta">Scansiona</button>
+    </div>
+    <div class="scr" id="avvisi" hidden></div>
+    <div class="tabs"><button data-t="live" aria-pressed="true">Schedina</button><button class="piu" data-t="nuova" aria-pressed="false" aria-label="Nuova schedina"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><button data-t="avvisi" aria-pressed="false">Avvisi</button></div>
+  </div>
+</aside>
 
-  <section class="block" id="funzioni">
-    <div class="wrap">
-      <div class="eyebrow">Funzioni</div>
-      <h2 class="display">Pensata per chi la schedina la vive.</h2>
-      <div class="grid2">
-        <div class="feat"><div class="ic mono">VAR</div><div><h3>Protezione VAR</h3><p>Un gol non chiude la schedina finché il VAR può ancora annullarlo. E se lo annulla, te lo diciamo.</p></div></div>
-        <div class="feat"><div class="ic mono">3/7</div><div><h3>Sistemi veri</h3><p>Combinazioni vincenti, quelle ancora possibili e la vincita reale, aggiornate partita dopo partita.</p></div></div>
-        <div class="feat"><div class="ic" style="font-size:20px">●</div><div><h3>Notifiche che contano</h3><p>Gol, fine primo tempo, esito deciso, schedina chiusa. Solo quello che ti interessa, anche a telefono bloccato.</p></div></div>
-        <div class="feat"><div class="ic mono">%</div><div><h3>Probabilità live</h3><p>Quanto è probabile che ogni esito vada a buon fine, ricalcolato con il punteggio e il minuto.</p></div></div>
-      </div>
-    </div>
-  </section>
+<style>
+#come{background:var(--win);color:var(--bg)}
+#come ol{list-style:none;margin:44px 0 0;padding:0}
+#come li{border-top:3px solid var(--bg);padding:24px 0 34px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+#come h3{font-size:clamp(25px,2.7vw,34px)}#come li p{grid-column:1;max-width:32em;font-size:17px}
+#come button{grid-column:2;grid-row:1/3;border:0;background:var(--bg);color:var(--win);min-height:48px;padding:10px 20px;border-radius:12px;font-weight:600}
+@media(max-width:1000px){#come li{grid-template-columns:1fr}#come button{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+</style>
+<section class="band" id="come">
+  <h2>Tre passi, zero fatica</h2>
+  <ol>
+    <li><h3>Fotografala o dettala con un vocale</h3><p>Va bene anche uno screenshot, o una schedina lunga in due foto. BetScanner riconosce partite, esiti, quote e importi.</p><button data-do="scan">Prova la foto</button></li>
+    <li><h3>Segui tutte le partite insieme</h3><p>Punteggio e minuto di ognuna, in una sola schermata.</p><button data-do="live">Guarda le partite</button></li>
+    <li><h3>Una notifica per ogni emozione</h3><p>Il gol, l'esito preso, la schedina vinta. Anche a telefono bloccato.</p><button data-do="fine">Salta al finale</button></li>
+  </ol>
+</section>
 
-  <section class="block" id="community">
-    <div class="wrap">
-      <div class="community">
-        <div>
-          <span class="soon">In arrivo</span>
-          <h2 class="display">La Community</h2>
-          <p>Scopri quali esiti sono i più seguiti dagli altri utenti e confronta i tuoi risultati nella classifica mensile, basata sul rendimento e non sulla fortuna.</p>
-        </div>
-        <div class="rows">
-          <div class="row"><span>Inter - Napoli · <em>1</em></span><span class="mono">64%</span></div>
-          <div class="row"><span>Arsenal - Chelsea · <em>Goal</em></span><span class="mono">58%</span></div>
-          <div class="row"><span>Milan - Roma · <em>Over 2.5</em></span><span class="mono">41%</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<style>
+#voce{background:#0c2418}
+#voce>p{margin:16px 0 0;font-size:18px;color:#c3dccf;max-width:34em}
+#voce blockquote{margin:36px 0;font:600 clamp(25px,3.1vw,40px)/1.28 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#7fa391}
+#voce blockquote b{color:var(--ink);font-weight:700}#voce blockquote em{font-style:normal;color:var(--win)}
+#voce dl{margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px 32px}#voce dt{font-weight:600;font-size:17px}#voce dd{margin:4px 0 0;color:#a9c4b6}
+</style>
+<section class="band" id="voce">
+  <h2>Dilla e basta</h2>
+  <p>Niente squadre da cercare, niente esiti da scorrere.</p>
+  <blockquote>"<b>Inter Napoli</b> <em>uno</em>, <b>Arsenal Chelsea</b> <em>gol</em>, <b>Milan Roma</b> <em>over due e mezzo</em>."</blockquote>
+  <button class="btn" data-do="voce">Guarda la prova sul telefono</button>
+  <dl>
+    <div><dt>Parla come parli</dt><dd>"Ics due", "gol", "over" e "Magonza" vanno benissimo.</dd></div>
+    <div><dt>Basta dire le squadre</dt><dd>Giorno e ora arrivano dal calendario, fino a tre settimane prima.</dd></div>
+    <div><dt>L'ultima parola è tua</dt><dd>Prima di salvare vedi tutto e correggi con un tocco.</dd></div>
+  </dl>
+</section>
+
+<style>
+#funzioni article{padding:38px 0;border-bottom:1px solid var(--ln)}#funzioni article:last-child{border:0;padding-bottom:0}
+#funzioni p{color:var(--mut);margin:10px 0 18px;max-width:36em}
+.lnk{border:1px solid var(--win);background:none;color:var(--win);border-radius:12px;min-height:46px;padding:9px 18px;font-weight:600}.lnk:hover{background:#00ff8820}
+.combo{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:420px}.combo i{height:26px;border-radius:7px;background:#26262b}.combo .w{background:var(--win)}
+.cap{font-size:15px;margin-top:12px}
+</style>
+<section class="band" id="funzioni">
+  <h2>Pensata per chi la schedina la vive</h2>
+  <article><h3>Foto tagliata? Aggiungi quella che manca</h3><p>La detti o la scegli dal calendario, e finisce nella stessa schedina.</p><button class="lnk" data-do="manca">Prova con una foto tagliata</button></article>
+  <article><h3>Il VAR non ti frega</h3><p>Un gol non chiude la schedina finché il VAR può ancora annullarlo. E se lo annulla, te lo diciamo.</p><button class="lnk" data-do="var">Fai annullare un gol</button></article>
+  <article><h3>I sistemi, contati per te</h3><p>Combinazioni vincenti, quelle ancora possibili e la vincita reale, aggiornate partita dopo partita.</p><div class="combo" id="combo" aria-hidden="true"></div><div class="cap">Esempio: 7 partite in terzine, 5 prese. <b>10 combinazioni vincenti su 35.</b></div></article>
+  <article><h3>Probabilità che si muovono con la partita</h3><p>Un gol o dieci minuti in meno cambiano tutto. Tocca una partita e guarda la percentuale di vincita.</p><button class="lnk" data-do="prob">Guarda la barra muoversi</button></article>
+  <article><h3>Più di 200 giocate, in ordine</h3><p>Dall'1X2 al risultato esatto. Scorri le categorie o scrivi due lettere e la trovi.</p></article>
+  <article><h3>Lo storico resta</h3><p>Le schedine finite si archiviano da sole. Di ognuna vedi le partite prese, i risultati finali e la vincita.</p></article>
+</section>
+
+<style>
+#community{background:#07222b}#community>p{margin:16px 0 34px;font-size:18px;color:#c5dbe2;max-width:34em}
+.r{margin-bottom:20px}.r div{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:7px}.r .t{height:20px;background:#0f3541;border-radius:6px;display:block}.r .t i{display:block;height:100%;border-radius:6px;background:var(--info)}
+#fine{min-height:60vh;display:grid;align-content:center;justify-items:start;gap:22px;background:var(--win);color:var(--bg)}
+#fine .btn{background:var(--bg);color:var(--win)}#fine p{font-size:18px;max-width:32em}
+footer{padding:44px var(--g) 52px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}footer p{max-width:44em}footer b{color:var(--ink)}footer nav{font-size:14px;align-items:start}footer nav a:not(.btn){display:inline}
+</style>
+<section class="band" id="community">
+  <h2>La Community, in arrivo</h2>
+  <p>Scopri quali esiti sono i più seguiti dagli altri utenti, traine ispirazione per la tua prossima scommessa e confronta i tuoi risultati nella classifica mensile.</p>
+  <div class="r"><div><span>Inter - Napoli, 1</span><span class="num">64%</span></div><span class="t"><i style="width:64%"></i></span></div>
+  <div class="r"><div><span>Arsenal - Chelsea, Goal</span><span class="num">58%</span></div><span class="t"><i style="width:58%"></i></span></div>
+  <div class="r"><div><span>Milan - Roma, Over 2.5</span><span class="num">41%</span></div><span class="t"><i style="width:41%"></i></span></div>
+  <div class="cap">Percentuali di esempio.</div>
+</section>
+<section class="band" id="fine">
+  <h2>Vuoi essere tra i primi a provarla?</h2>
+  <p>Ti scriviamo una volta sola, quando apre. Si usa dal browser del telefono, senza scaricare niente dagli store.</p>
+  <a class="btn" href="#avvisami">Avvisami</a>
+</section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div>
-      <div class="age"><span>18+</span>Gioca responsabilmente.</div>
-      <p class="disc">BetScanner è uno strumento per seguire le proprie giocate. Non è un bookmaker, non accetta scommesse e non è collegato ad alcun operatore di gioco. Vietato ai minori di 18 anni.</p>
-    </div>
-    <div class="foot-links">
-      <a href="#">Privacy</a><a href="#">Termini</a><a href="#">Contatti</a>
-    </div>
-  </div>
-</footer>
+<style>
+.legale{display:none;padding:clamp(48px,7vw,88px) 20px;max-width:760px;margin:auto}
+body.leg main,body.leg #mini{display:none!important}.legale.on{display:block}
+.legale h2{margin-bottom:14px}.legale h3{margin:38px 0 8px;font-size:22px}.legale p,.legale li{color:#c9c9cf}.legale p+p{margin-top:10px}.legale ul{margin:8px 0 0;padding-left:20px}.legale li{margin-top:6px}.legale b{color:var(--ink)}
+.legale a:not(.btn){color:var(--win);text-decoration:underline;text-underline-offset:3px}.legale .btn{margin-top:44px}
+</style>
+<section class="legale" id="privacy">
+  <h2>Privacy</h2>
+  <p>Questo sito raccoglie un solo dato: la tua email, e solo se ce la lasci tu. Qui trovi a cosa serve e che diritti hai.</p>
+  <h3>Chi è responsabile dei dati</h3>
+  <p>Il titolare del trattamento è Francesco Miceli. Un indirizzo email dedicato è in arrivo e lo troverai qui.</p>
+  <h3>Cosa raccogliamo</h3>
+  <ul><li><b>La tua email</b>, con la data di iscrizione e l'indirizzo del sito da cui ti sei iscritto.</li><li><b>Il tuo indirizzo IP</b>, per un'ora al massimo e senza salvarlo in archivio: ci serve a bloccare le iscrizioni automatiche. Anche chi ospita il sito può registrarlo per motivi di sicurezza.</li></ul>
+  <h3>Perché</h3>
+  <p>Usiamo l'email per avvisarti quando BetScanner apre. Lo facciamo con il tuo consenso, che puoi ritirare in ogni momento. Niente newsletter, niente pubblicità, nessuna vendita dei dati.</p>
+  <h3>Per quanto tempo</h3>
+  <p>Cancelliamo l'email dopo averti mandato l'avviso di apertura, e comunque entro 12 mesi dall'iscrizione.</p>
+  <h3>Dove si trovano</h3>
+  <p>Il sito è ospitato da GitHub e le email sono salvate su un server di Railway. Sono aziende statunitensi, quindi i dati possono essere trattati anche fuori dall'Unione Europea, con le garanzie previste dal GDPR.</p>
+  <h3>Cookie</h3>
+  <p>Non ne usiamo, e non c'è nessuno strumento che ti segue o misura cosa fai. La demo gira tutta nel tuo browser e non accende microfono o fotocamera.</p>
+  <h3>I tuoi diritti</h3>
+  <p>Puoi chiederci di vedere, correggere, trasferire o cancellare i tuoi dati, e di limitarne l'uso. Se pensi che qualcosa non vada, puoi rivolgerti al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+  <h3>Quando apre l'app</h3>
+  <p>L'app avrà una sua informativa, che leggerai prima di iscriverti. Ti anticipiamo il punto più importante: per riconoscere la schedina, le foto e i vocali vengono inviati a Google, che li analizza con la sua intelligenza artificiale. BetScanner non li conserva.</p>
+  <a class="btn" href="#inizio">Torna al sito</a>
+</section>
+<section class="legale" id="termini">
+  <h2>Termini</h2>
+  <p>Le regole per usare questo sito e la lista d'attesa. Continuando a usarli, le accetti.</p>
+  <h3>Cos'è BetScanner</h3>
+  <p>Uno strumento per seguire schedine già giocate altrove. Non è un bookmaker: non accetta scommesse, non gestisce denaro e non è collegato ad alcun operatore di gioco.</p>
+  <h3>Solo per maggiorenni</h3>
+  <p>Il sito e l'app sono riservati a chi ha compiuto 18 anni.</p>
+  <h3>La lista d'attesa</h3>
+  <p>È gratuita e non ti impegna a nulla. Non possiamo garantire una data di apertura, né che tutte le funzioni mostrate qui ci saranno dal primo giorno.</p>
+  <h3>La demo</h3>
+  <p>Partite, punteggi, quote e percentuali che vedi su questo sito sono inventati. Servono solo a mostrare come funziona.</p>
+  <h3>Risultati e percentuali</h3>
+  <p>Nell'app i risultati arrivano da un servizio esterno: possono avere ritardi o errori. Per sapere se hai vinto vale sempre la ricevuta del tuo operatore. Le percentuali sono stime statistiche, non pronostici e non consigli su cosa giocare.</p>
+  <h3>Nomi e marchi</h3>
+  <p>I nomi delle squadre appartengono ai rispettivi proprietari e sono usati solo per indicare le partite. BetScanner non è affiliato a club, leghe o federazioni.</p>
+  <h3>Modifiche e legge</h3>
+  <p>Se queste regole cambiano, trovi qui la versione aggiornata. Si applica la legge italiana, e restano validi tutti i diritti che la legge riconosce ai consumatori.</p>
+  <a class="btn" href="#inizio">Torna al sito</a>
+</section>
+
+<footer><p><b>18+ Gioca responsabilmente.</b><br>BetScanner è uno strumento per seguire le proprie giocate. Non è un bookmaker, non accetta scommesse e non è collegato ad alcun operatore di gioco. Vietato ai minori di 18 anni.<br>Se il gioco non è più un gioco, chiama il Telefono Verde dell'Istituto Superiore di Sanità: 800 558822, gratuito e anonimo.</p><nav><a href="#privacy">Privacy</a><a href="#termini">Termini</a></nav></footer>
+<button id="mini"><span><b id="mini1"></b><span id="mini2"></span></span><span>Apri demo</span></button>
 
 <script>
-(function(){
-  var API="https://web-production-3764e.up.railway.app/api/lista-attesa";
-  var f=document.getElementById("avvisami"),em=document.getElementById("email"),cb=document.getElementById("consenso"),msg=document.getElementById("msg"),btn=f.querySelector("button");
-  function show(t,ok){msg.textContent=t;msg.className="msg "+(ok?"ok":"err");}
-  em.addEventListener("input",function(){msg.textContent="";});
-  cb.addEventListener("change",function(){msg.textContent="";});
-  f.addEventListener("submit",function(e){
-    e.preventDefault();
-    var v=em.value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(v)){show("Scrivi un'email valida.",false);em.focus();return;}
-    if(!cb.checked){show("Spunta la casella per darci il permesso di scriverti.",false);return;}
-    btn.disabled=true;btn.textContent="Invio...";
-    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v,consenso:true})})
-      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&d.ok,d:d};});})
-      .then(function(x){
-        if(x.ok){f.querySelector(".signup-row").style.display="none";f.querySelector(".consent").style.display="none";show("Fatto! Ti scriviamo appena BetScanner apre.",true);}
-        else{show((x.d&&x.d.errore)||"Qualcosa è andato storto, riprova.",false);}
-      })
-      .catch(function(){show("Connessione non riuscita, riprova tra poco.",false);})
-      .finally(function(){btn.disabled=false;btn.textContent="Avvisami";});
-  });
-})();
+{
+const $=i=>document.getElementById(i), calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[{c:'Inter',o:'Napoli',e:'1',q:1.85},{c:'Arsenal',o:'Chelsea',e:'Goal',q:1.70},{c:'Milan',o:'Roma',e:'Over 2.5',q:2.00}];
+// [minuto, partita, casa/ospite, +1 gol o -1 annullato]
+const EV=[[12,0,0,1],[23,1,0,1],[34,2,1,1],[58,1,1,1],[63,0,1,1],[65,0,1,-1],[71,2,0,1],[84,2,0,1]];
+const POSTA=5, euro=n=>n.toFixed(2).replace('.',',')+' €';
+let min=0,pausa=0,gira=!calmo,avv=[],S=[],tt,ts,tv,taglio=false;
+const nome=i=>P[i].c+' - '+P[i].o, ris=i=>S[i].g[0]+'–'+S[i].g[1];
+
+function pois(l){const a=[Math.exp(-l)];for(let k=1;k<8;k++)a[k]=a[k-1]*l/k;return a}
+const preso=(i,h,a)=>[h>a,h>0&&a>0,h+a>2][i];
+function prob(i){const l=1.4*(90-min)/90,d=pois(l);let s=0;for(let h=0;h<8;h++)for(let a=0;a<8;a++)if(preso(i,S[i].g[0]+h,S[i].g[1]+a))s+=d[h]*d[a];return Math.min(100,Math.round(s*100))}
+// v = vinta sicura, p = persa, l = ancora aperta. Dopo un gol si aspettano 3 minuti per il VAR.
+function stato(i){const ok=preso(i,...S[i].g);if(min>=90)return ok?'v':'p';return i&&ok&&min-S[i].u>=3?'v':'l'}
+
+function avviso(t,x){avv.unshift([t,x,min]);disAvvisi();$('toast').innerHTML='<b>'+t+'</b>'+x;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2600)}
+function gol(i,k,d,zitto){const s=S[i];s.g[k]=Math.max(0,s.g[k]+d);if(d>0)s.u=min;if(!zitto)avviso(d>0?'Gol! '+(k?P[i].o:P[i].c):'Gol annullato dal VAR',nome(i)+' '+ris(i))}
+function vai(m){min=m;pausa=0;avv=[];S=P.map(()=>({g:[0,0],u:-9,d:0}));
+  for(const [t,i,k,d] of EV)if(t<=m){min=t;gol(i,k,d,1);avv.unshift([d>0?'Gol! '+(k?P[i].o:P[i].c):'Gol annullato dal VAR',nome(i)+' '+ris(i),t])}
+  min=m;S.forEach((s,i)=>s.d=stato(i)=='v');disAvvisi();dis()}
+function passo(){
+  if(!gira||document.hidden||min>=90||$('live').hidden&&$('avvisi').hidden)return;
+  if(min==45&&pausa<5){pausa++;return dis()}
+  min++;for(const [t,i,k,d] of EV)if(t==min)gol(i,k,d);
+  P.forEach((_,i)=>{if(min<90&&!S[i].d&&stato(i)=='v'){S[i].d=1;avviso('Esito preso: '+P[i].e,nome(i)+' '+ris(i))}});
+  if(min==90){const v=P.every((_,i)=>stato(i)=='v');avviso(v?'Schedina vinta':'Schedina persa',v?'Vincita '+euro(tot()):'Sarà per la prossima')}
+  dis()}
+const tot=()=>P.reduce((a,p)=>a*p.q,POSTA);
+
+$('lista').innerHTML=P.map((p,i)=>`<div class="m" id="m${i}"><button aria-expanded="false" data-m="${i}"><b>${nome(i)}</b><span class="sc num"></span><span class="pk">${p.e} a ${p.q.toFixed(2)}</span><span class="mi num"><span></span><span class="ap">'</span></span></button><div class="x" hidden>Probabilità dell'esito: <b class="num"></b><div class="bar"><i></i></div><div class="gol"><button data-g="${i}0">Gol ${p.c}</button><button data-g="${i}1">Gol ${p.o}</button></div></div></div>`).join('');
+$('foglio').innerHTML='<b>Schedina</b>'+P.map(p=>`<div><span>${p.c} - ${p.o}<br><b>${p.e}</b></span><span class="num">${p.q.toFixed(2)}</span></div>`).join('')+`<p style="padding:10px 6px 4px">Giocati <b>${euro(POSTA)}</b></p>`;
+$('combo').innerHTML=Array.from({length:35},(_,i)=>`<i class="${i<10?'w':''}"></i>`).join('');
+{let f='';for(let i=0;i<150;i++){const x=(i*137)%1200,r=i%3;f+=`<circle cx="${x}" cy="${[408,446,482][r]-(1-((x-600)/600)**2)*[30,26,20][r]+(i%5)*3}" r="2.4" opacity="${.15+(i%4)*.13}"/>`}$('folla').innerHTML=f}
+
+function dis(){
+  const st=P.map((_,i)=>stato(i)),ht=min==45&&pausa>0&&pausa<5;
+  P.forEach((p,i)=>{const e=$('m'+i),q=s=>e.querySelector(s);e.className='m '+st[i];q('.sc').textContent=ris(i);
+    const fermo=min>=90||ht;q('.mi span').textContent=min>=90?(st[i]=='v'?'Vinta':'Persa'):ht?'Intervallo':min;
+    q('.ap').hidden=fermo;q('.ap').className='ap'+(gira?' on':'');
+    const pr=st[i]=='v'?100:prob(i);q('.x b').textContent=pr+'%';q('.bar i').style.width=pr+'%';
+    e.querySelectorAll('[data-g]').forEach(b=>b.disabled=min>=90);
+    $('seg').children[i].style.background=st[i]=='v'?'var(--win)':st[i]=='p'?'var(--bad)':'var(--live)'});
+  const fin=min>=90,v=st.every(x=>x=='v');
+  $('totl').textContent=fin?'Vincita':'Possibile vincita';$('tot').textContent=euro(fin&&!v?0:tot());
+  $('st').textContent=fin?(v?'Vinta':'Persa'):'In corso';$('st').className='st'+(fin?(v?' v':' p'):'');
+  $('play').textContent=fin?'Rigioca':gira?'Pausa':'Riprendi';
+  const o=21*60+min+(min>45?15:0);$('ora').textContent=Math.floor(o/60)+':'+String(o%60).padStart(2,'0');
+  $('mini1').textContent=nome(0)+' '+ris(0);$('mini2').textContent=fin?(v?'Schedina vinta':'Schedina persa'):ht?'Intervallo':"Demo in corso, "+min+"'"}
+function disAvvisi(){$('avvisi').innerHTML=avv.length?avv.map(a=>`<div class="av"><b>${a[0]}</b>${a[1]}, ${a[2]}'</div>`).join(''):'<p class="nota">Ancora nessun avviso. Arrivano al primo gol.</p>'}
+function tab(t){for(const x of['live','nuova','scan','detta','avvisi'])$(x).hidden=x!=t;if(t!='detta')clearTimeout(tv);if(t!='live'&&t!='avvisi')$('toast').classList.remove('on');const k=t=='scan'||t=='detta'?'nuova':t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==k))}
+function apriM(i,si){const b=document.querySelector(`[data-m="${i}"]`),x=b.nextElementSibling;x.hidden=si===undefined?!x.hidden:!si;b.setAttribute('aria-expanded',!x.hidden)}
+const FR=['Inter Napoli uno, Arsenal Chelsea gol, Milan Roma over due e mezzo.','Milan Roma over due e mezzo.'];
+// solo = manca una partita sola, le altre e gli importi vengono dalla foto
+function ascolta(solo){
+  tab('detta');clearTimeout(tv);const w=FR[solo?1:0].split(' ');let n=calmo?w.length:0;
+  $('ascolto').hidden=false;$('riep').hidden=true;$('ascolto').className='ascolta';$('frase').textContent='';
+  $('dt').textContent=solo?"Di' solo quella che manca":'Ti ascolto';
+  const giro=()=>{$('frase').textContent=w.slice(0,n).join(' ');if(n++<w.length)tv=setTimeout(giro,190);else tv=setTimeout(()=>{
+    $('ascolto').hidden=true;$('ascolto').className='';$('riep').hidden=false;
+    $('righe').innerHTML=P.map((p,i)=>`<div class="rg"><i>✓</i><span><b>${nome(i)}</b>${solo?(i==2?'Aggiunta a voce':'Letta dalla foto'):'Oggi, 21:00'}<br><em>${p.e}</em></span></div>`).join('');$('detta').scrollTop=0},calmo?1200:900)};
+  giro()}
+function scansiona(){
+  const f=$('foglio'),righe=[...f.querySelectorAll('div')];clearTimeout(ts);
+  righe.forEach(r=>r.classList.remove('ok'));f.classList.remove('vai');void f.offsetWidth;f.classList.add('vai');
+  $('scatta').disabled=true;$('scatta').dataset.ok='';$('esito').textContent='Leggo la schedina...';
+  righe.forEach((r,i)=>{r.classList.toggle('no',taglio&&i==2);if(!r.classList.contains('no'))setTimeout(()=>r.classList.add('ok'),600+i*420)});
+  ts=setTimeout(()=>{$('scatta').disabled=false;$('scatta').dataset.ok=1;$('scatta').textContent=taglio?"Di' quella che manca":'Conferma e segui';$('esito').textContent=taglio?'2 partite lette, una non si legge.':'3 partite riconosciute e agganciate. Controlla e conferma.';f.classList.remove('vai')},2100)}
+function resetScan(){clearTimeout(ts);$('scatta').disabled=false;$('scatta').dataset.ok='';$('scatta').textContent='Scansiona';$('esito').textContent='Inquadra la schedina. Qui la foto è già pronta.';$('foglio').querySelectorAll('div').forEach((r,i)=>{r.classList.remove('ok');r.classList.toggle('no',taglio&&i==2)})}
+
+$('scatta').onclick=()=>{if(!$('scatta').dataset.ok)scansiona();else if(taglio)ascolta(1);else parti()};
+const parti=()=>{taglio=false;resetScan();gira=true;vai(0);tab('live')};
+$('crea').onclick=parti;$('viavoce').onclick=()=>ascolta(0);$('viafoto').onclick=()=>{taglio=false;resetScan();tab('scan')};
+$('play').onclick=()=>{if(min>=90){gira=true;vai(0)}else{gira=!gira;dis()}};
+$('da0').onclick=()=>{gira=true;vai(0)};
+$('lista').onclick=e=>{const g=e.target.closest('[data-g]'),m=e.target.closest('[data-m]');if(g){gol(+g.dataset.g[0],+g.dataset.g[1],1);dis()}else if(m)apriM(m.dataset.m)};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const chiudi=()=>document.body.classList.remove('apri'),apri=()=>{if(innerWidth<=820){document.body.classList.add('apri');$('chiudi').focus()}};
+$('mini').onclick=apri;$('chiudi').onclick=chiudi;addEventListener('keydown',e=>e.key=='Escape'&&chiudi());
+document.addEventListener('click',e=>{if(document.body.classList.contains('apri')&&!e.target.closest('#phone,#mini,[data-do]'))chiudi()});
+document.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const d=b.dataset.do;apri();taglio=d=='manca';tab(d=='scan'||taglio?'scan':d=='avvisi'?'avvisi':'live');
+  if(d=='voce')ascolta(0);
+  else if(d=='scan'||taglio){resetScan();scansiona()}
+  else if(d=='avvisi'){if(!avv.length)vai(60)}
+  else{gira=true;if(d=='var')vai(61);if(d=='fine')vai(82);if(d=='live'&&min>=90)vai(0);if(d=='prob'){if(min>=80)vai(52);apriM(0,true)}dis()}});
+const vista=new IntersectionObserver(([x])=>$('mini').classList.toggle('on',!x.isIntersecting),{threshold:.35});vista.observe(document.querySelector('.dock'));
+
+// L'invio vero parte solo dal sito online: l'anteprima lo dice e si ferma
+const API='https://web-production-3764e.up.railway.app/api/lista-attesa',ONLINE=location.hostname=='francescomiceli.github.io';
+$('avvisami').onsubmit=async e=>{e.preventDefault();const f=$('avvisami'),b=f.querySelector('button'),m=$('msg'),v=$('email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)){m.textContent="Scrivi un'email valida.";return $('email').focus()}
+  if(!$('consenso').checked)return void(m.textContent='Spunta la casella per darci il permesso di scriverti.');
+  if(!ONLINE)return void(m.textContent="Questa è un'anteprima: l'email non è stata inviata.");
+  b.disabled=true;b.textContent='Invio...';m.textContent='';
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,consenso:true})}),d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok){f.querySelector('div').hidden=f.querySelector('label').hidden=true;m.textContent='Fatto! Ti scriviamo appena BetScanner apre.'}
+    else m.textContent=d.errore||'Qualcosa è andato storto, riprova.'}
+  catch{m.textContent='Connessione non riuscita, riprova tra poco.'}
+  b.disabled=false;b.textContent='Avvisami'};
+const hot=window.claude?.hot;
+document.querySelectorAll('#email,#consenso').forEach(x=>x.addEventListener('input',()=>hot?.snapshot(()=>({e:$('email').value,c:$('consenso').checked}))));
+hot?.ready?.(d=>{if(d?.e)$('email').value=d.e;if(d?.c)$('consenso').checked=true});
+// Privacy e Termini: stessa pagina, ognuna con il suo indirizzo (#privacy, #termini)
+function rotta(){const h=location.hash.slice(1),l=['privacy','termini'].includes(h),era=document.body.classList.contains('leg');
+  document.body.classList.toggle('leg',l);document.querySelectorAll('.legale').forEach(x=>x.classList.toggle('on',x.id==h));
+  if(l)scrollTo({top:0,behavior:'instant'});else if(era)(document.getElementById(h)||document.body).scrollIntoView({behavior:'instant'})}
+addEventListener('hashchange',rotta);rotta();
+vai(28);setInterval(passo,700);
+}
 </script>
 </body>
 </html>
